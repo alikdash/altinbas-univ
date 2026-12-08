@@ -4,6 +4,13 @@
 (function () {
   var AUTH_KEY = 'ewi_auth';
 
+  // Canonical address: localhost and 127.0.0.1 are different sites for storage —
+  // always land on 127.0.0.1 so a saved session applies everywhere.
+  if (window.location.hostname === 'localhost') {
+    window.location.replace('http://127.0.0.1:' + (window.location.port || '80') + window.location.pathname + window.location.search + window.location.hash);
+    return;
+  }
+
   function getCookie(k) {
     var parts = document.cookie ? document.cookie.split('; ') : [];
     for (var i = 0; i < parts.length; i++) {

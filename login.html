@@ -171,7 +171,7 @@ body {
       <label class="form-label">Student ID</label>
       <div class="input-wrap">
         <i class="material-icons-outlined">badge</i>
-        <input type="text" id="studentId" placeholder="e.g. 220513095" autocomplete="off">
+        <input type="text" id="studentId" placeholder="Enter your student ID" autocomplete="off">
       </div>
 
       <label class="form-label">Password</label>
@@ -199,6 +199,10 @@ body {
 </div>
 
 <script>
+  // Canonical address: keep one origin so the saved session applies everywhere
+  if (location.hostname === 'localhost') {
+    window.location.replace('http://127.0.0.1:' + (location.port || '80') + location.pathname + location.search);
+  }
   // Persistent sign-in: localStorage + 1-year cookie. Only "Logout" clears it.
   function hasAuth() {
     var ls = null;
