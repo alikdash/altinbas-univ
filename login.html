@@ -16,7 +16,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 .top-bar {
-  background: #4a5878;
+  background: linear-gradient(90deg, #2e3a5c 0%, #3a4770 100%);
   padding: 12px 32px;
   display: flex;
   align-items: center;
@@ -30,20 +30,30 @@ body {
   align-items: center;
   justify-content: center;
   padding: 40px 16px;
-  background: linear-gradient(160deg, #4a5878 0%, #8690a7 60%, #f0f2f5 100%);
+  background: linear-gradient(160deg, #212b46 0%, #2e3a5c 55%, #4a5878 100%);
 }
 .login-box {
   background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(15, 20, 35, 0.45);
   width: 100%;
   max-width: 400px;
   overflow: hidden;
 }
 .login-header {
-  background: #4a5878;
-  padding: 28px 32px 22px;
+  background: linear-gradient(135deg, #2e3a5c 0%, #3a4770 100%);
+  padding: 30px 32px 24px;
   text-align: center;
+  position: relative;
+}
+.login-header::after {
+  content: '';
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 56px; height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #c9a227;
 }
 .login-header h2 {
   color: #fff;
@@ -95,19 +105,19 @@ body {
 }
 .btn-signin {
   width: 100%;
-  background: #4a5878;
+  background: linear-gradient(135deg, #2e3a5c 0%, #3a4770 100%);
   color: #fff;
   border: none;
-  border-radius: 5px;
-  padding: 11px;
+  border-radius: 9px;
+  padding: 12px;
   font-size: 0.97rem;
   font-weight: 600;
   cursor: pointer;
   letter-spacing: 0.5px;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.15s;
   margin-top: 4px;
 }
-.btn-signin:hover { background: #3a4668; }
+.btn-signin:hover { background: #212b46; transform: translateY(-1px); }
 .error-alert {
   background: #fff3f3;
   border: 1px solid #f5c2c2;
@@ -181,6 +191,10 @@ body {
       </div>
 
       <button class="btn-signin" onclick="doLogin()">Sign In</button>
+      <div style="margin-top:12px;font-size:.76rem;color:#7c849c;text-align:center;">
+        <i class="material-icons-outlined" style="font-size:13px;vertical-align:-2px;">check_circle</i>
+        Sign-in stays active on this device until you log out.
+      </div>
 
       <div class="divider">Altınbaş University</div>
       <div style="text-align:center;font-size:0.8rem;color:#999;">
@@ -195,8 +209,16 @@ body {
 </div>
 
 <script>
-  if (sessionStorage.getItem('ewi_auth') === 'true') {
-    window.location.href = 'home.html';
+  // Persistent sign-in: localStorage + 1-year cookie. Only "Logout" clears it.
+  function hasAuth() {
+    var ls = null;
+    try { ls = localStorage.getItem('ewi_auth'); } catch (e) {}
+    return ls === 'true' || (document.cookie || '').split('; ').some(function (c) {
+      return c.indexOf('ewi_auth=true') === 0;
+    });
+  }
+  if (hasAuth()) {
+    window.location.replace('home.html');
   }
 
   function doLogin() {
@@ -204,7 +226,8 @@ body {
     var pw = document.getElementById('password').value;
     var err = document.getElementById('errorAlert');
     if (id === '220513095' && pw === 'Mm-11332244') {
-      sessionStorage.setItem('ewi_auth', 'true');
+      try { localStorage.setItem('ewi_auth', 'true'); } catch (e) {}
+      document.cookie = 'ewi_auth=true; max-age=31536000; path=/; SameSite=Lax';
       window.location.href = 'home.html';
     } else {
       err.style.display = 'flex';

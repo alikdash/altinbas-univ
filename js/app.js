@@ -1,0 +1,62 @@
+/* EWI — shared auth + logout
+   Persistence: localStorage + 1-year cookie (double fallback so a signed-in
+   user stays signed in until they press Logout). */
+(function () {
+  var AUTH_KEY = 'ewi_auth';
+
+  function getCookie(k) {
+    var parts = document.cookie ? document.cookie.split('; ') : [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].split('=');
+      if (p[0] === k) return p[1];
+    }
+    return null;
+  }
+
+  function isAuthed() {
+    var ls = null;
+    try { ls = localStorage.getItem(AUTH_KEY); } catch (e) {}
+    return ls === 'true' || getCookie(AUTH_KEY) === 'true';
+  }
+
+  function doLogout() {
+    try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+    document.cookie = AUTH_KEY + '=; max-age=0; path=/';
+    window.location.replace('login.html');
+  }
+
+  window.ewiPersistLogin = function () {
+    try { localStorage.setItem(AUTH_KEY, 'true'); } catch (e) {}
+    document.cookie = AUTH_KEY + '=true; max-age=31536000; path=/; SameSite=Lax';
+  };
+  window.ewiIsAuthed = isAuthed;
+  window.ewiLogout = doLogout;
+  window.logout = doLogout; // legacy onclick handlers
+
+  // Page guard — pages including this file require sign-in
+  if (!isAuthed()) {
+    window.location.replace('login.html');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // Sidebar "Logout" entries are scraped as links to home.html — turn them into real logout actions
+    var sidebarLinks = document.querySelectorAll('.yoo-sidebarheader a[href="home.html"]');
+    for (var i = 0; i < sidebarLinks.length; i++) {
+      var a = sidebarLinks[i];
+      if (a.textContent.indexOf('Logout') !== -1) {
+        a.setAttribute('href', '#');
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          doLogout();
+        });
+      }
+    }
+    var marked = document.querySelectorAll('[data-ewi-logout]');
+    for (var j = 0; j < marked.length; j++) {
+      marked[j].addEventListener('click', function (e) {
+        e.preventDefault();
+        doLogout();
+      });
+    }
+  });
+})();
