@@ -45,9 +45,10 @@
     return NOTIFS.filter(function (n) { return list.indexOf(n.id) === -1; }).length;
   }
   function notifIcon(n) {
-    if (n.kind === 'result') return { icon: 'spellcheck', bg: '#e8f0fe', color: '#4a5878' };
-    if (n.kind === 'warn')   return { icon: 'warning_amber', bg: '#fdf3dd', color: '#9a6b10' };
-    return { icon: 'volume_up', bg: '#e2f5ec', color: '#1d7a51' };
+    // use the template's own pastel icon palette (yoo-icon-color1..3)
+    if (n.kind === 'result') return { icon: 'spellcheck', cls: 'yoo-icon-color2', hex: '#34c759' };
+    if (n.kind === 'warn')   return { icon: 'warning_amber', cls: 'yoo-icon-color1', hex: '#ff3b30' };
+    return { icon: 'volume_up', cls: 'yoo-icon-color3', hex: '#007aff' };
   }
   function notifTarget(n) {
     if (n.kind === 'result') return 'exam_results.html';
@@ -65,7 +66,7 @@
         var ic = notifIcon(n);
         var isUnread = read.indexOf(n.id) === -1;
         return '<li><a href="' + notifTarget(n) + '" class="yoo-nofify-list-in" data-ewi-notif="' + n.id + '"' + (isUnread ? ' style="font-weight:700;"' : '') + '>' +
-          '<div class="yoo-nofify-icon" style="background:' + ic.bg + ';color:' + ic.color + ';"><i class="material-icons-outlined">' + ic.icon + '</i></div>' +
+          '<div class="yoo-nofify-icon ' + ic.cls + '"><i class="material-icons-outlined">' + ic.icon + '</i></div>' +
           '<div class="yoo-nofify-text"><h3 class="yoo-nofify-text-head">' + n.text + '</h3><span class="yoo-notify-time">' + n.date + '</span></div>' +
           '</a></li>';
       }).join('');
@@ -166,7 +167,7 @@
       var ic = notifIcon(n);
       var isUnread = read.indexOf(n.id) === -1;
       return '<a href="' + notifTarget(n) + '" data-ewi-notif="' + n.id + '" style="display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:9px 2px;color:inherit;' + (isUnread ? 'font-weight:700;' : '') + '">' +
-        '<span><i class="material-icons-outlined" style="font-size:16px;vertical-align:-3px;color:' + ic.color + ';margin-right:6px;">' + ic.icon + '</i>' + n.text + '</span>' +
+        '<span><i class="material-icons-outlined" style="font-size:16px;vertical-align:-3px;color:' + ic.hex + ';margin-right:6px;">' + ic.icon + '</i>' + n.text + '</span>' +
         '<span style="color:#999;font-size:.8rem;white-space:nowrap;">' + n.date + '</span></a>';
     }).join('');
 

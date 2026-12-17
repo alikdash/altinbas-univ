@@ -8,34 +8,26 @@
 /* The template header is position:fixed — give the content room */
 .yoo-content { padding-top: 60px; }
 
-/* ---------- grade colors (text only, no pills) ---------- */
-.grade-AA, .grade-BA, .grade-BB { color: #1d7a51; font-weight: 700; }
-.grade-CB, .grade-CC            { color: #2e3a5c; font-weight: 700; }
-.grade-DC, .grade-DD            { color: #9a6b10; font-weight: 700; }
-.grade-FF, .grade-FD            { color: #a92833; font-weight: 700; }
+/* ---------- grade colors: like the original portal, only FF is red ---------- */
+.grade-AA, .grade-BA, .grade-BB,
+.grade-CB, .grade-CC, .grade-DC, .grade-DD { color: inherit; font-weight: 400; }
+.grade-FF, .grade-FD { color: #a92833; font-weight: 700; }
 
-/* status/score markers: plain text with a hint of color */
-.chip { background: none; padding: 0; border-radius: 0; font-size: inherit; font-weight: 600; letter-spacing: normal; line-height: inherit; }
-.chip-green { color: #1d7a51; }
-.chip-amber { color: #9a6b10; }
-.chip-red   { color: #a92833; }
-.chip-navy  { color: #2e3a5c; }
-.chip-gold  { color: #8a6d10; }
-.chip-gray  { color: #6b7590; }
+/* status/score markers: plain quiet text, like the original portal */
+.chip { background: none; padding: 0; border-radius: 0; font-size: inherit; font-weight: 400; letter-spacing: normal; line-height: inherit; color: #555; }
+.chip-green, .chip-amber, .chip-red, .chip-navy, .chip-gold, .chip-gray { color: #555; }
 
-.score { font-weight: 600; }
-.score-good { color: #1d7a51; }
-.score-mid  { color: #9a6b10; }
-.score-bad  { color: #a92833; }
+.score { font-weight: 400; color: inherit; }
+.score-good, .score-mid, .score-bad { color: inherit; }
 
 .course-code { font-weight: 600; }
 
-/* ---------- absence mini-bars (subtle) ---------- */
+/* ---------- absence mini-bars: one calm color for everyone ---------- */
 .abs-bar-wrap { min-width: 120px; }
 .abs-bar { height: 6px; border-radius: 4px; background: #e8eaf1; overflow: hidden; }
-.abs-bar > span { display: block; height: 100%; border-radius: 4px; background: #4a5878; }
-.abs-bar > span.warn { background: #dd9f2b; }
-.abs-bar > span.danger { background: #d64550; }
+.abs-bar > span { display: block; height: 100%; border-radius: 4px; background: #8a93ad; }
+.abs-bar > span.warn { background: #8a93ad; }
+.abs-bar > span.danger { background: #8a93ad; }
 .abs-pct { font-size: .78rem; color: #777; margin-top: 3px; }
 
 /* ---------- home stats (template-like cards) ---------- */
