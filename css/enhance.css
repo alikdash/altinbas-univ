@@ -60,6 +60,9 @@
 
 /* exam-date cell stays quiet */
 .exam-date { color: #777; font-size: .82rem; white-space: nowrap; }
+/* inside schedule rows the room text must wrap, not bleed under the next card */
+.dp-row .exam-date { white-space: normal; }
+.dp-row { overflow-wrap: anywhere; }
 
 /* ---------- profile dropdown header ---------- */
 li.ewi-profile-head {

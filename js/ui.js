@@ -131,10 +131,10 @@
   };
   var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var UPCOMING_EXAMS = [
-    { code: 'SWE216', name: 'SOFTWARE CONSTRUCTION', date: '11.01.2027 09:30' },
-    { code: 'SWE204', name: 'TECHNICAL REPORT WRITING', date: '13.01.2027 09:30' },
-    { code: 'MATH211', name: 'DISCRETE MATHEMATICS', date: '14.01.2027 09:30' },
-    { code: 'MATH317', name: 'NUMERICAL ANALYSIS', date: '18.01.2027 09:30' }
+    { code: 'SWE216', name: 'SOFTWARE CONSTRUCTION', date: '25.12.2026 09:30' },
+    { code: 'SWE204', name: 'TECHNICAL REPORT WRITING', date: '28.12.2026 09:30' },
+    { code: 'MATH211', name: 'DISCRETE MATHEMATICS', date: '06.01.2027 09:30' },
+    { code: 'MATH317', name: 'NUMERICAL ANALYSIS', date: '08.01.2027 09:30' }
   ];
 
   function renderHomeCards() {
@@ -158,7 +158,7 @@
     var examRows = UPCOMING_EXAMS.map(function (x) {
       return '<div class="row mt-0 mb-0 dp-row" style="border-bottom:1px solid #DEDEDE;">' +
         '<div class="col-md-8 mt-2 mt-md-2"><span class="course-code">' + x.code + '</span> ' + x.name + '</div>' +
-        '<div class="col-md-4 mt-0 mt-md-2" style="color:#9a6b10;font-weight:600;">' + x.date + '</div></div>';
+        '<div class="col-md-4 mt-0 mt-md-2" style="color:#333;font-weight:600;">' + x.date + '</div></div>';
     }).join('');
 
     var read = readList();
