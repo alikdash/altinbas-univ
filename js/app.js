@@ -52,18 +52,21 @@
       var a = sidebarLinks[i];
       if (a.textContent.indexOf('Logout') !== -1) {
         a.setAttribute('href', '#');
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          doLogout();
-        });
       }
     }
-    var marked = document.querySelectorAll('[data-ewi-logout]');
-    for (var j = 0; j < marked.length; j++) {
-      marked[j].addEventListener('click', function (e) {
+    // Delegated logout, capture phase: the template's toggle script calls
+    // stopPropagation() on clicks inside .yoo-dropdown, which would swallow a
+    // bubble-phase listener. Capture runs first. Works for static sidebar
+    // links AND for menu items injected later by ui.js.
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-ewi-logout], .yoo-sidebarheader a[href="#"]');
+      if (!el) return;
+      var txt = (el.textContent || '').trim();
+      if (el.hasAttribute('data-ewi-logout') || txt === 'Logout') {
         e.preventDefault();
+        e.stopPropagation();
         doLogout();
-      });
-    }
+      }
+    }, true);
   });
 })();
